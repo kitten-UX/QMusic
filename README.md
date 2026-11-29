@@ -81,6 +81,8 @@ gh run download <run-id> --name QuantMusic-apk
 
 Workflow：`.github/workflows/android-build.yml`
 - JDK 17 (temurin)、Android SDK `platforms;android-35` + `build-tools;35.0.0`
+- `packages` 必须写成**单行空格分隔**（`'platforms;android-35 build-tools;35.0.0'`）。写成 YAML 多行块会被 `setup-android` 整体当成一个包名，报 `Failed to find package 'platforms;android-35\nbuild-tools;35.0.0'`。
+- 显式写 `local.properties` 的 `sdk.dir`（`ANDROID_SDK_ROOT` 与 `ANDROID_HOME` 双兜底），否则 AGP 在 CI 上定位不到 SDK。
 - `gradle/actions/setup-gradle@v4` 负责依赖缓存，Gradle 版本由 `gradle/wrapper/gradle-wrapper.properties` 锁定为 8.11.1（`networkTimeout` 放宽到 120s，避免首次拉 130MB 发行包超时）
 - 产物 `out/*.apk` → artifact **`QuantMusic-apk`**，保留 30 天；失败时额外上传 `build-reports`
 

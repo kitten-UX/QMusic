@@ -30,6 +30,15 @@ for f in gradle/wrapper/gradle-wrapper.jar keystore/quantmusic.jks; do
   echo "   不会被忽略  $f"
 done
 
+echo "==> 3.5 检查 workflow 的 packages 是否为单行（多行会被 setup-android 当成一个包名）"
+if grep -q "packages: |" .github/workflows/android-build.yml 2>/dev/null; then
+  echo "   !! .github/workflows/android-build.yml 的 packages 用了 YAML 多行块，"
+  echo "      setup-android 会把整段当成一个包名，导致 Failed to find package。"
+  echo "      请改为单行：packages: 'platforms;android-35 build-tools;35.0.0'"
+  exit 1
+fi
+echo "   ok  packages 为单行写法"
+
 echo "==> 4/6 提交"
 git add -A
 git commit -m "feat: QuantMusic 0.15beta" || echo "   没有新改动可提交"

@@ -1,0 +1,19 @@
+*.iml
+.gradle/
+.kotlin/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+*.log
+.toolchain/
+out/
+
+# 签名密钥：本项目为个人分发，固定签名随仓库一起托管，
+# 以便 GitHub Actions 直接产出可覆盖升级的 APK。
+!keystore/quantmusic.jks

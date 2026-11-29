@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 与 Compose 主题中的 surface 保持一致，避免启动瞬间/状态栏区域出现色差 -->
+    <color name="quant_window_background">#F6F7F8</color>
+    <color name="ic_launcher_background">#DCE6EA</color>
+</resources>
